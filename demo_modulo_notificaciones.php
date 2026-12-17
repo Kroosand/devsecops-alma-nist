@@ -14,7 +14,7 @@
 // ==============================================================================
 $telegram_bot_token = "123456789:ABCdefGHIjklMNOpqrsTUVwxyz123456789";
 $n8n_api_key = "n8n_api_key_alma_growth_sedssdfcret_998877665544";
-define('DB_PASSWORD', 'AlmaQuinta2024#SecretDBPggass');
+define('DB_PASSWORD', 'AlmaQuinta2024#SecretdddDBPggass');
 
 // ==============================================================================
 // 🟢 BLOQUE REMEDIADO (Buenas Prácticas DevSecOps - Consumo desde Bóveda / .env)
