@@ -13,7 +13,7 @@
 // 🔴 BLOQUE VULNERABLE (Simulación de Error de Desarrollador - Secretos Expuestos)
 // ==============================================================================
 $telegram_bot_token = "123456789:ABCdefGHIjklMNOpqrsTUVwxyz123456789";
-$n8n_api_key = "n8n_api_key_alma_growhdhdhhdth_sfhshssfsfsedssdfcret_998877665544";
+$n8n_api_key = "n8n_api_key_alma_growhdhhhdhdhddhhdth_sfhshssfsfsedssdfcret_998877665544";
 define('DB_PASSWORD', 'AlmaQuinta2024#SecretdddDBPggass');
 
 // ==============================================================================
