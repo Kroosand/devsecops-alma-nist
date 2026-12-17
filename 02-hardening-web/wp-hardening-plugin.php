@@ -235,13 +235,15 @@ add_action('init', function () {
             }
         }
 
-        // Si está en Modo Protegido (SOP-03), bloquear con 403 Forbidden
-        if (!alma_es_modo_vulnerable()) {
+        // Si está en Modo Protegido (SOP-03) O si el Auto-Bloqueo 24/7 está activo, bloquear inmediatamente con 403 Forbidden
+        if (!alma_es_modo_vulnerable() || $autoblock_active) {
             status_header(403);
             header('Content-Type: application/json; charset=UTF-8');
             echo json_encode(array(
                 'code'    => 'rest_user_enumeration_forbidden',
-                'message' => 'Acceso denegado: La enumeración de cuentas está restringida por políticas de bastionado perimetral NIST CSF v2.0 (SOP-03).',
+                'message' => $autoblock_active
+                    ? 'Acceso denegado: IP bloqueada automáticamente por políticas de contención perimetral NIST CSF v2.0 (RS.MI-01).'
+                    : 'Acceso denegado: La enumeración de cuentas está restringida por políticas de bastionado perimetral NIST CSF v2.0 (SOP-03).',
                 'data'    => array('status' => 403)
             ));
             exit;

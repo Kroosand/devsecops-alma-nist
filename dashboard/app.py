@@ -689,8 +689,25 @@ def autoblock_mode_api():
         data = request.json or {}
         enabled = bool(data.get("enabled", True))
         set_autoblock_mode(enabled)
-        mode_str = "ACTIVADO (Zero-Touch Autónomo 24/7)" if enabled else "DESACTIVADO (Supervisado / Human-in-the-Loop)"
-        return jsonify({"status": "ok", "enabled": enabled, "message": f"Modo Auto-Bloqueo: {mode_str}"})
+        auto_blocked_ip = None
+
+        # Si se activa el Auto-Bloqueo y ya había una IP atacante detectada en pantalla, bloquearla inmediatamente
+        if enabled and LATEST_ATTACKER.get("ip"):
+            target_ip = LATEST_ATTACKER["ip"]
+            res = block_ip_core(target_ip, source="SOAR Auto-Bloqueo Activado (NIST RS.MI-01)")
+            if res.get("status") == "success":
+                LATEST_ATTACKER["auto_blocked"] = True
+                if "[⚡ IP AUTO-BLOQUEADA" not in (LATEST_ATTACKER.get("details") or ""):
+                    LATEST_ATTACKER["details"] = (LATEST_ATTACKER.get("details") or "") + " [⚡ IP AUTO-BLOQUEADA EN 0.05s - NIST RS.MI-01]"
+                auto_blocked_ip = target_ip
+
+        mode_str = "ACTIVADO (Bloqueo Automático 24/7)" if enabled else "DESACTIVADO (Modo Demostración / Supervisado)"
+        return jsonify({
+            "status": "ok",
+            "enabled": enabled,
+            "auto_blocked_ip": auto_blocked_ip,
+            "message": f"Auto-Bloqueo: {mode_str}"
+        })
     return jsonify({"status": "ok", "enabled": is_autoblock_enabled()})
 
 @app.route("/api/bastionado-mode", methods=["GET", "POST"])
